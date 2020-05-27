@@ -1,5 +1,8 @@
 Thanks for your interest in Tractor!
 
+![](https://github.com/eatkinson/Tractor/blob/master/TractorIcon.png)
+
+
 The method and utility of Tractor is more fully described in our preprint, "Tractor: A framework allowing for improved inclusion of admixed individuals in large-scale association studies", which is on bioRxiv [here](https://www.biorxiv.org/content/10.1101/2020.05.17.100727v1.full).
 
 In this repo, we provide scripts comprising the full Tractor pipeline for (1) [recovering long-range haplotypes](https://github.com/eatkinson/Tractor/wiki/Step-1:-Recovering-tracts-(Optional)) as informed by local ancestry deconvolution, (2) [extracting ancestral segments and calculating ancestral minor allele dosages](https://github.com/eatkinson/Tractor/wiki/Step-2:-Extracting-tracts-and-ancestral-dosages), and (3) running our [local ancestry aware GWAS model](https://github.com/eatkinson/Tractor/wiki/Step-3:-Tractor-GWAS). 
