@@ -1,6 +1,7 @@
 ### This page describes implementation of the Tractor local ancestry aware GWAS model. 
 
 **Joint-analysis association model**
+
 The local ancestry aware association model we describe is: 
 >Y ~ b0 + b1 * X1 + b2 * X2 + b3 * X3 + ... + bk * Xk 
 >
@@ -9,6 +10,7 @@ where X1 is the number of haplotypes of the index ancestry present at that locus
 The recommended implementation of the Tractor joint analysis model uses the free scalable software framework, Hail (https://hail.is/). Hail can be run locally or on the cloud. It can be useful to build and test the pipeline in a Jupyter notebook when applying it to your own cohort data. For this reason, we supply an example Jupyter notebook, written in python-compatible Hail format, *Tractor-Example-GWAS.ipynb* that can be adapted for user data.
 
 **GWAS on deconvolved ancestral segments**
+
 Some users may instead prefer to use the deconvolved pieces of admixed cohorts in their GWAS rather than run our joint-analysis model. As described in the manuscript, this analysis style could be useful in large mixed collections where most individuals are of a homogenous group, and a smaller subset of individuals is admixed. 
 
 The previous Tractor step, [Extracting tracts and ancestral dosages](https://github.com/eatkinson/Tractor/wiki/Extracting-tracts-and-ancestral-dosages), in addition to ancestry dosages produces multiple VCF files containing only the genotype information from each ancestral background. Other ancestries are blanked out as missing data to remove concerns over population structure. These files can be used in an association study alongside the relevant homogenous cohort data with the traditional GWAS model and the user's preferred software, such as plink. For example, European pieces of a deconvolved admixed cohort could be used alongside homogeneous European cohorts provided the backgrounds are sufficiently similar. 
