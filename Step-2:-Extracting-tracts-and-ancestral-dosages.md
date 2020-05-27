@@ -7,5 +7,5 @@ The ancestrally deconvolved files can be analyzed alongside larger cohorts of th
 Example usage: `python ExtractTracts.py --msp MSPFILE --vcf VCF`
 
 
-Notes: 
+**Notes**: 
 We have now also added a version of the dosage extracting script that works on 3-way admixed samples. Usage is the same, calling *ExtractTracts-3way.py*.
