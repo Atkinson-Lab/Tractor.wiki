@@ -1,6 +1,7 @@
 This page is devoted to describing our scripts to detect and correct strand flips using local ancestry to recover long-range tracts. See Figure 2 in our [manuscript](https://www.biorxiv.org/content/10.1101/2020.05.17.100727v1.full) for additional context.
 
 A strand flip is defined as a switch within a 1 cM window to opposite strands of at least one component ancestries conditioned on heterozygous ancestral dosage. This step is implemented with the script UnkinkMSPfile.py, which tracks switch locations and unkinks your ancestry call RFmix output file. This recovers long range tracts which are disrupted by statistical phasing.
+
 Example usage: `python UnkinkMSPfile.py --msp FILENAME_STEM`
 
 Unkink the phased genotype file (VCF format) that was fed into RFmix. This improves long-range phasing accuracy in a manner informed by the local ancestry tract calls. This step is implememted with the script UnkinkGenofile.py and expects as input the phased VCF file that was fed into RFmix and the 'switches' file generated with step 1, which is used to determine the positions that need to be flipped in the VCF file.
