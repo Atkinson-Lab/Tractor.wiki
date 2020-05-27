@@ -1,4 +1,4 @@
-**This page describes implementation of the Tractor local ancestry aware GWAS model. **
+**This page describes implementation of the Tractor local ancestry aware GWAS model.**
 
 ## Joint-analysis association model
 
