@@ -2,6 +2,8 @@
 
 This step is implemented with the script *ExtractTracts.py* and expects as input the VCF and RFmix msp files. You can input the unkinked files from the previous step if you chose to correct switch errors, or go straight from raw data. 
 
+Multiple files are output from this, including counts for each individual at each position for 1) the number of copies of each ancestry at that spot (0, 1, or 2 for each ancestry, summing to 2 overall), 2) the number of alternate alleles on each ancestral background (0, 1, or 2 for each ancestry, summing to no more than 2 overall).
+
 Example usage: `python ExtractTracts.py --msp MSPFILE --vcf VCF`
 
 Ancestry dosages output from here can be used in a local ancestry GWAS model as described in our [manuscript](https://www.biorxiv.org/content/10.1101/2020.05.17.100727v1.full) and on the next Wiki page, [Tractor GWAS](https://github.com/eatkinson/Tractor/wiki/Step-3:-Tractor-GWAS).
