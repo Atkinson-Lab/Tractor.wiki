@@ -2,7 +2,7 @@ Thanks for your interest in Tractor!
 
 The method and utility of Tractor is more fully described in our preprint, "Tractor: A framework allowing for improved inclusion of admixed individuals in large-scale association studies", which is on bioRxiv [here](https://www.biorxiv.org/content/10.1101/2020.05.17.100727v1.full).
 
-In this repo, we provide scripts comprising the full Tractor pipeline for (1) [recovering long-range haplotypes](https://github.com/eatkinson/Tractor/wiki/Step-1:-Recovering-tracts-(Optional)) as informed by local ancestry deconvolution, (2) [extracting ancestral segments and calculating ancestral minor allele dosages](https://github.com/eatkinson/Tractor/wiki/Step-2:-Extracting-tracts-and-ancestral-dosages), and (4) running our [local ancestry aware GWAS model](https://github.com/eatkinson/Tractor/wiki/Step-3:-Tractor-GWAS). 
+In this repo, we provide scripts comprising the full Tractor pipeline for (1) [recovering long-range haplotypes](https://github.com/eatkinson/Tractor/wiki/Step-1:-Recovering-tracts-(Optional)) as informed by local ancestry deconvolution, (2) [extracting ancestral segments and calculating ancestral minor allele dosages](https://github.com/eatkinson/Tractor/wiki/Step-2:-Extracting-tracts-and-ancestral-dosages), and (3) running our [local ancestry aware GWAS model](https://github.com/eatkinson/Tractor/wiki/Step-3:-Tractor-GWAS). 
 
 The pipeline is currently designed assuming RFmix_v2 and phased VCF format genotype input and consists of separate scripts for maximum flexibility of use. These scripts can be run in sequence to do all the steps or, if long-range tracts will not impact the goals of the analysis, the user can skip right to ancestry dosage calculation and running our GWAS model.
 
