@@ -1,6 +1,6 @@
 Thanks for your interest in Tractor!
 
-The method and implementation is more fully described in our preprint, "Tractor: A framework allowing for improved inclusion of admixed individuals in large-scale association studies", which is on bioRxiv here.
+The method and implementation is more fully described in our preprint, "Tractor: A framework allowing for improved inclusion of admixed individuals in large-scale association studies", which is on bioRxiv [here](https://www.biorxiv.org/content/10.1101/2020.05.17.100727v1.full).
 
 In this repo, we provide scripts comprising the full Tractor pipeline for (1) recovering long-range haplotypes as informed by local ancestry deconvolution, (2) extracting ancestral segments from admixed individuals, (3) calculating ancestral minor allele dosages and (4) running our local ancestry aware GWAS model. The pipeline is currently designed assuming RFmix_v2 and phased VCF format genotype input.
 
