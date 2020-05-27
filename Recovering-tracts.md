@@ -11,6 +11,8 @@ Currently, the tract recovery step is only implemented for a 2-way admixed setti
 
 Tractor expects all VCF files to be phased (i.e. genotypes contain pipes rather than slashes), and to have had their INFO and FORMAT annotations stripped prior to running. This can be accomplished with bcftools on bgzipped and tabix indexed vcfs:
 
-```bgzip file.vcf
+```
+bgzip file.vcf
 tabix file.vcf.gz
-bcftools annotate -x INFO,^FORMAT/GT file.vcf.gz > stripped_file.vcf```
+bcftools annotate -x INFO,^FORMAT/GT file.vcf.gz > stripped_file.vcf
+```
