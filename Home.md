@@ -1,7 +1,7 @@
-Thanks for your interest in Tractor!
 
 ![](https://github.com/eatkinson/Tractor/blob/master/TractorIcon.png)
 
+Thanks for your interest in Tractor!
 
 The method and utility of Tractor is more fully described in our preprint, "Tractor: A framework allowing for improved inclusion of admixed individuals in large-scale association studies", which is on bioRxiv [here](https://www.biorxiv.org/content/10.1101/2020.05.17.100727v1.full).
 
