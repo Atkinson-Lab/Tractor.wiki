@@ -5,8 +5,6 @@ The first step to detect strand flips uses RFmix ancestry calls as input and is 
 
 Example usage: `python UnkinkMSPfile.py --msp FILENAME_STEM`
 
-Unkink the phased genotype file (VCF format) that was fed into RFmix. This improves long-range phasing accuracy in a manner informed by the local ancestry tract calls. This step is implememted with the script UnkinkGenofile.py and expects as input the phased VCF file that was fed into RFmix and the 'switches' file generated with step 1, which is used to determine the positions that need to be flipped in the VCF file.
-Example usage: python UnkinkGenofile.py --switches SWITCHES_FILE --genofile INPUT_VCF
 
 ## Correcting switch errors in genotype data
 
