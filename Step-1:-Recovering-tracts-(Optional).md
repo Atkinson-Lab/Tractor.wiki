@@ -25,5 +25,5 @@ Tractor expects all VCF files to be phased (i.e. genotypes contain pipes rather 
 ```
 bgzip file.vcf
 tabix -p vcf file.vcf.gz
-bcftools annotate -x INFO,^FORMAT/GT file.vcf.gz > stripped_file.vcf
+bcftools annotate -x INFO,FORMAT file.vcf.gz > stripped_file.vcf
 ```
