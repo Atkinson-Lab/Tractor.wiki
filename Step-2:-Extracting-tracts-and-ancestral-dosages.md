@@ -10,6 +10,11 @@ Ancestry dosages output from here can be used in a local ancestry GWAS model as 
 
 The ancestrally deconvolved files can be analyzed alongside larger cohorts of the ancestral composition they pertain to, as described more fully in the next step. 
 
+Prior to loading files into Hail, the user should add a header. A header can be created from the input VCF file as follows:  
+`awk '/CHROM/ { print ; if (++J >= 1) exit; }' FILE.vcf | cut -f1,2,3,10- | sed 's/#CHROM/CHROM/g' > header.txt`  
+After which you could cat the dosage and haplotypes files after this header line:  
+`cat header.txt dosages.txt > dosages_2.txt`  
+
 
 **Notes**: 
 We have now also added a version of the dosage extracting script that works on 3-way admixed samples. Usage is the same, calling *ExtractTracts-3way.py*.
