@@ -16,7 +16,7 @@ The specific commands to load in and run linear regression on ancestry-deconvolv
 `anc0dos = anc0dos.key_rows_by().drop('row_id’)`  
 `anc0dos = anc0dos.key_rows_by(locus=hl.locus(anc0dos.CHROM, anc0dos.POS))`
 
-2) Join the ancestry and haplotype dosage files together into a Hail matrix table  
+2) Join the ancestry and haplotype dosage files together into a Hail matrix table. The following can be used if you have an existing genotype MatrixTable file (mt) that you are annotating dosages onto:  
 2 way: `mt = anc0dos.annotate_entries(anc1dos = anc1dos[anc0dos.locus, anc0dos.col_id], hapcounts0 = hapcounts0[mt.locus, mt.col_id])`  
 3 way: `mt = anc0dos.annotate_entries(anc1dos = anc1dos[anc0dos.locus, anc0dos.col_id], anc2dos = anc2dos[anc0dos.locus, anc0dos.col_id], hapcounts0 = hapcounts0[mt.locus, mt.col_id], hapcounts1 = hapcounts1[mt.locus, mt.col_id]))` 
 
@@ -27,13 +27,13 @@ From here on we now utilize standard Hail commands. Key by the ID fieldname that
 
 4) Run the linear regression.  
 For a single phenotype, for example TC, along with relevant covariates; here we show the covariates being sex, age, blood dilution level, and an estimate of global African ancestry fraction.  
-`mt = mt.annotate_rows(TC = hl.agg.linreg(mt.TC,[1.0, mt.hapcounts0.x, mt.anc0dos.x, mt.anc1dos.x, mt.isMale, mt.age, mt.dilutionFactor, hl.float(mt.admixFrac.AFR)]))`
+`mt = mt.annotate_rows(TC = hl.agg.linreg(hl.float(mt.phenos.TC),[1.0, mt.hapcounts0.x, mt.anc0dos.x, mt.anc1dos.x, mt.phenos.isMale, mt.phenos.age, mt.phenos.dilutionFactor, hl.float(mt.phenos.admixFracAFR)]))`
 
 Doing this, we are annotating the matrix table with the results of the GWAS. The results are saved as a struct for each phenotype (here a new row annotation named 'TC') which contains the following, where arrays are indexable in the order of input (e.g. intercept is [0], haplotype dosage is [1], anc0 dosage is [2], anc 1 is [3], covariates begin at [4]…).
 
 To run multiple phenotypes in batch, one can make a list of phenotypes and then cycle through them annotating the mt with structs named after each:  
 `phenonames = ['TC', 'TG', 'HDLC', 'LDLC']`  
-`mt = mt.annotate_rows(results=hl.struct(**{pheno: hl.agg.linreg(mt[pheno],                                                               			[1.0, mt.hapcounts0.x, mt.anc0dos.x, mt.anc1dos.x, mt.isMale, mt.age, mt.dilutionFactor, hl.float(mt.admixFrac.AFR)]) 
+`mt = mt.annotate_rows(results=hl.struct(**{pheno: hl.agg.linreg(mt[pheno],                                                               			[1.0, mt.hapcounts0.x, mt.anc0dos.x, mt.anc1dos.x, mt.phenos.isMale, mt.phenos.age, mt.phenos.dilutionFactor, hl.float(mt.phenos.admixFracAFR)]) 
                                for pheno in phenonames}))`
 
 
