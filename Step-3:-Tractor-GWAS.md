@@ -37,13 +37,15 @@ To run multiple phenotypes in batch, one can make a list of phenotypes and then 
                                for pheno in phenonames}))`
 
 
+We are also developing an alternative pipeline to run the joint analysis GWAS model outside of Hail. Please see the [Tractor_haul github page](https://github.com/nievergeltlab/tractor_haul) for additional documentation and code related to this. This strategy is of particular use for binary traits, as Hail does not yet have an implementation for logistic regression on entries. 
+
 
 ***
 
 
 ## GWAS on deconvolved ancestral segments
 
-Some users may instead prefer to use the deconvolved pieces of admixed cohorts in their GWAS rather than run our joint-analysis model. This is of particular use for binary traits, as Hail does not yet have an implementation for logistic regression on entries. As described in the manuscript, this analysis style could also be useful in large mixed collections where most individuals are of a homogenous group, and a smaller subset of individuals is admixed such that only one ancestry component is wanted to be included with the larger group. 
+Some users may instead prefer to use the deconvolved pieces of admixed cohorts in their GWAS rather than run our joint-analysis model. As described in the manuscript, this analysis style could also be useful in large mixed collections where most individuals are of a homogenous group, and a smaller subset of individuals is admixed such that only one ancestry component is wanted to be included with the larger group. 
 
 The previous Tractor step, [Extracting tracts and ancestral dosages](https://github.com/eatkinson/Tractor/wiki/Extracting-tracts-and-ancestral-dosages), in addition to ancestry dosages, produces multiple VCF files containing only the genotype information from each ancestral background. Other ancestries are blanked out as missing data to remove concerns over population structure. These files can then be loaded into plink to run standard logistic (or linear) regression as follows:  
 
