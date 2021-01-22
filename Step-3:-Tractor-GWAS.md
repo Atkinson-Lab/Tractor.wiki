@@ -11,7 +11,7 @@ The recommended implementation of the Tractor joint analysis model uses the free
 
 The specific commands to load in and run linear regression on ancestry-deconvolved files are as follows:
 1) Reading in and formatting the Tractor dosage files in Hail. This is a bit more involved than a standard VCF or matrix table load because we need to  run GWAS on entries rather than rows. For each ancestry dosage and haplotype file, the following (anc0 or anc1) will be run. Ensure that the header row is not commented out.  
-`row_fields={'CHROM': hl.tstr, 'POS': hl.tint, 'ID': hl.tstr, 'REF': hl.tstr, 'ALT': hl.tstr}`  
+`row_fields={'CHROM': hl.tstr, 'POS': hl.tint, 'ID': hl.tstr}`  
 `anc0dos = hl.import_matrix_table('gs://path-to-file.txt.gz', force_bgz=True, row_fields=row_fields, row_key=[], min_partitions=32)`  
 `anc0dos = anc0dos.key_rows_by().drop('row_id’)`  
 `anc0dos = anc0dos.key_rows_by(locus=hl.locus(anc0dos.CHROM, anc0dos.POS))`
