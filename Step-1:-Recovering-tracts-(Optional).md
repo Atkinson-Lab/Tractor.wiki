@@ -1,7 +1,8 @@
-**This page is devoted to describing our scripts to detect and correct switch errors in phased data using local ancestry to recover long-range tracts. See Figure 2 in our [manuscript](https://www.biorxiv.org/content/10.1101/2020.05.17.100727v1.full) for additional context. A switch error is defined as a swap in ancestries within a 1 cM window to opposite strands conditioned on heterozygous ancestral dosage.** 
+**This page is devoted to describing our scripts to detect and correct switch errors in phased data using local ancestry to recover long-range tracts. See Figure 1 in our [manuscript](https://www.nature.com/articles/s41588-020-00766-y) for additional context. A switch error is defined as a swap in ancestries within a 1 cM window to opposite strands conditioned on heterozygous ancestral dosage. Currently, the tract recovery step is only implemented for a 2-way admixed setting. All subsequent steps are compatible with multi-way admixed cohorts. Tract recovery is not required for analyses that do not consider haplotypes, including GWAS.
+** 
 
 ## Identifying and correcting switch errors in local ancestry calls
-The first step is to detect strand flips in the data by utilizing local ancestry information. This step uses RFmix ancestry calls as input and is implemented with the script *UnkinkMSPfile.py*, which tracks switch locations and corrects them. Output consists of 2 files: a text file documenting switch locations for each individual (input msp file name suffixed with "switches") and a corrected local ancestry file (input msp file name suffixed with "unkinked"), as in unkinking a garden hose. In other words, this first step recovers long range tracts which are disrupted by statistical phasing using the local ancestry calls, and outputs the location of the identified strand switches.
+The first (optional) step is to detect strand flips in the data by utilizing local ancestry information. This step uses RFmix ancestry calls as input and is implemented with the script *UnkinkMSPfile.py*, which tracks switch locations and corrects them. Output consists of 2 files: a text file documenting switch locations for each individual (input msp file name suffixed with "switches") and a corrected local ancestry file (input msp file name suffixed with "unkinked"), as in unkinking a garden hose. This first step recovers long range tracts which are disrupted by statistical phasing using the local ancestry calls and tracks the location of the identified strand switches.
 
 Example usage: `python UnkinkMSPfile.py --msp FILENAME_STEM`
 
@@ -18,9 +19,7 @@ Example usage:
 **Notes:**
 Stem filenames will be appended in each step. The first step expects the standard .msp.tsv extension from RFMix ancestry calls as input. The second step expects a VCF file with the .vcf extension.
 
-Currently, the tract recovery step is only implemented for a 2-way admixed setting. We hope to extend this to multi-way admixture settings in future releases. All subsequent steps are compatible with multi-way admixed cohorts.
-
-Tractor expects all VCF files to be phased (i.e. genotypes contain pipes rather than slashes), and to have had their INFO and FORMAT annotations stripped prior to running. This can be accomplished with bcftools on bgzipped and tabix indexed vcfs:
+Tractor expects all VCF files to be phased (i.e. genotypes contain pipes rather than slashes), and it is recommended to strip their INFO and FORMAT annotations prior to running to ensure good parsing. This can be accomplished with bcftools on bgzipped and tabix indexed vcfs:
 
 ```
 bgzip file.vcf
