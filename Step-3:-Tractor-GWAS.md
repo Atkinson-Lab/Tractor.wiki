@@ -17,8 +17,8 @@ The specific commands to load in and run linear regression on ancestry-deconvolv
 `anc0dos = anc0dos.key_rows_by(locus=hl.locus(anc0dos.CHROM, anc0dos.POS))`
 
 2) Join the ancestry and haplotype dosage files together into a Hail matrix table.   
-2 way: `mt = anc0dos.annotate_entries(anc1dos = anc1dos[anc0dos.locus, anc0dos.col_id], hapcounts0 = hapcounts0[mt.locus, mt.col_id])`  
-3 way: `mt = anc0dos.annotate_entries(anc1dos = anc1dos[anc0dos.locus, anc0dos.col_id], anc2dos = anc2dos[anc0dos.locus, anc0dos.col_id], hapcounts0 = hapcounts0[mt.locus, mt.col_id], hapcounts1 = hapcounts1[mt.locus, mt.col_id]))` 
+2 way: `mt = anc0dos.annotate_entries(anc1dos = anc1dos[anc0dos.locus, anc0dos.col_id], hapcounts0 = hapcounts0[anc0dos.locus, anc0dos.col_id])`  
+3 way: `mt = anc0dos.annotate_entries(anc1dos = anc1dos[anc0dos.locus, anc0dos.col_id], anc2dos = anc2dos[anc0dos.locus, anc0dos.col_id], hapcounts0 = hapcounts0[anc0dos.locus, anc0dos.col_id], hapcounts1 = hapcounts1[anc0dos.locus, anc0dos.col_id]))` 
 
 3) Load in and annotate with phenotype/covariate information.  
 From here on we now utilize standard Hail commands. Key by the ID fieldname that matches that of the genotype files.  
