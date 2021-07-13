@@ -12,4 +12,4 @@ The ancestrally deconvolved files can be analyzed alongside larger cohorts of th
 
 
 **Notes**: 
-We have now also added functionality for multi-way admixed populations! 
+We have now also added functionality for multi-way admixed populations! This script is written for python version 3.
