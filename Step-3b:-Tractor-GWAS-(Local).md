@@ -21,19 +21,19 @@ python RunTractor.py --hapdose ExampleData --phe Phenotype.txt --method linear -
 &nbsp;  
 
 * `--hapdose`
-This is the prefix of output files from [ExtractTracts.py](https://github.com/Atkinson-Lab/Tractor/blob/master/ExtractTracts.py). e.g. For a 2-way admixture population, you should have 4 files that looks like `ExampleData.anc0.hapcount.txt`, `ExampleData.anc1.hapcount.txt`, `ExampleData.anc0.dosage.txt`, and `ExampleData.anc1.dosage.txt`. To run `RunTractor.py`, simply pass the prefix `ExampleData` as the first argument. Make sure the order of samples and variants are consistent across files. `RunTractor.py` doesn’t do error check.
+This is the prefix of output files from [ExtractTracts.py](https://github.com/Atkinson-Lab/Tractor/blob/master/ExtractTracts.py). e.g. For a 2-way admixture population, you should have 4 file that looks like `ExampleData.anc0.hapcount.txt`, `ExampleData.anc1.hapcount.txt`, `ExampleData.anc0.dosage.txt`, and `ExampleData.anc1.dosage.txt`. To run `RunTractor.py`, simply pass the prefix `ExampleData` as the first argument. Make sure the order of samples and variants are consistent across files. `RunTractor.py` doesn’t do error check.
 
 &nbsp;  
 
 * `--phe`
 This is the input for phenotype & covariates file. This is a tsv file with at least two columns: the first column is sample IDs; the second column is the phenotype. If you have more than 2 columns, the rest of them will be treated as covariates (e.g. principal components, admixture proportion etc). A typical phenotype file should look like
 > ````
-> IID	y	COV`
-> SAMPLE1	1	0.32933076689022`
-> SAMPLE2	1	1.42015135263198`
-> SAMPLE3	0	1.57285800531035`
-> SAMPLE4	0	-0.303899298288934`
-> SAMPLE5	1	0.491130537379353`
+> IID	y	COV	...
+> SAMPLE1	1	0.32933076689022	...
+> SAMPLE2	1	1.42015135263198	...
+> SAMPLE3	0	1.57285800531035	...
+> SAMPLE4	0	-0.303899298288934	...
+> SAMPLE5	1	0.491130537379353	...
 > ...	...	...	...`
 > ````
 
