@@ -1,4 +1,6 @@
-**This page describes implementation of the Tractor local ancestry aware GWAS model.**
+**This page describes implementation of the Tractor local ancestry aware GWAS model.**  
+**Updates: for a more complete tutorial, please go to [this page](https://github.com/Atkinson-Lab/Tractor-tutorial/blob/main/Tractor-Hail.ipynb)**
+
 
 ## Joint-analysis association model
 
