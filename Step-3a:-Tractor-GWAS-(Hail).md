@@ -11,7 +11,7 @@ The recommended implementation of the Tractor joint analysis model uses the free
 
 The specific commands to load in and run linear regression on ancestry-deconvolved files are as follows:
 1) Reading in and formatting the Tractor dosage files in Hail. This is a bit more involved than a standard VCF or matrix table load because we need to  run GWAS on entries rather than rows. For each ancestry dosage and haplotype file, the following (anc0 or anc1) will be run. Ensure that the header row is not commented out.  
-`row_fields={'CHROM': hl.tstr, 'POS': hl.tint, 'ID': hl.tstr}`  
+`row_fields={'CHROM': hl.tstr, 'POS': hl.tint, 'ID': hl.tstr, 'REF': hl.tstr, 'ALT': hl.tstr}`  
 `anc0dos = hl.import_matrix_table('gs://path-to-file.txt.gz', force_bgz=True, row_fields=row_fields, row_key=[], min_partitions=32)`  
 `anc0dos = anc0dos.key_rows_by().drop('row_id’)`  
 `anc0dos = anc0dos.key_rows_by(locus=hl.locus(anc0dos.CHROM, anc0dos.POS))`
@@ -27,7 +27,7 @@ From here on we now utilize standard Hail commands. Key by the ID fieldname that
 
 4) Run the linear regression.  
 For a single phenotype, for example TC, along with relevant covariates; here we show the covariates being sex, age, blood dilution level, and an estimate of global African ancestry fraction.  
-`mt = mt.annotate_rows(TC = hl.agg.linreg(hl.float(mt.phenos.TC),[1.0, mt.hapcounts0.x, mt.anc0dos.x, mt.anc1dos.x, mt.phenos.isMale, mt.phenos.age, mt.phenos.dilutionFactor, hl.float(mt.phenos.admixFracAFR)]))`
+`mt = mt.annotate_rows(TC = hl.agg.linreg(hl.float(mt.phenos.TC),[1.0, mt.hapcounts0.x, mt.x, mt.anc1dos.x, mt.phenos.isMale, mt.phenos.age, mt.phenos.dilutionFactor, hl.float(mt.phenos.admixFracAFR)]))`
 
 Doing this, we are annotating the matrix table with the results of the GWAS. The results are saved as a struct for each phenotype (here a new row annotation named 'TC') which contains the following, where arrays are indexable in the order of input (e.g. intercept is [0], haplotype dosage is [1], anc0 dosage is [2], anc 1 is [3], covariates begin at [4]…).
 
